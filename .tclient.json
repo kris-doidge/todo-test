@@ -1,0 +1,149 @@
+{
+  "version": 1.0,
+  "folders": [
+    {
+      "name": "TODO API",
+      "requests": [
+        {
+          "name": "Get All Todos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/todos",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "response": null,
+          "auth": null,
+          "tests": null,
+          "eventListeners": []
+        },
+        {
+          "name": "Create Todo",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/todos",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "text": "{\n  \"title\": \"Learn Vue\",\n  \"description\": \"Understand Vue fundamentals\"\n}",
+              "contentType": "application/json"
+            }
+          },
+          "response": null,
+          "auth": null,
+          "tests": null,
+          "eventListeners": []
+        },
+        {
+          "name": "Get Todo by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/todos/:id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "response": null,
+          "auth": null,
+          "tests": null,
+          "eventListeners": []
+        },
+        {
+          "name": "Update Todo",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:5000/todos/:id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "text": "{\n  \"completed\": true\n}",
+              "contentType": "application/json"
+            }
+          },
+          "response": null,
+          "auth": null,
+          "tests": null,
+          "eventListeners": []
+        },
+        {
+          "name": "Delete Todo",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5000/todos/:id",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "response": null,
+          "auth": null,
+          "tests": null,
+          "eventListeners": []
+        }
+      ]
+    },
+    {
+      "name": "Error Scenarios",
+      "requests": [
+        {
+          "name": "Create Todo - Missing Title (Validation Error)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5000/todos",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "text": "{\n  \"description\": \"No title provided\"\n}",
+              "contentType": "application/json"
+            }
+          },
+          "response": null,
+          "auth": null,
+          "tests": null,
+          "eventListeners": []
+        },
+        {
+          "name": "Get Non-Existent Todo",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/todos/99999999999999999999",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "response": null,
+          "auth": null,
+          "tests": null,
+          "eventListeners": []
+        }
+      ]
+    }
+  ]
+}

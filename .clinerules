@@ -1,0 +1,54 @@
+# Automatic Context Window Handoff
+
+Monitor the context window usage percentage shown in environment_details on every turn.
+
+When context window usage reaches or exceeds 55%:
+1. Finish your immediate atomic step (do not leave a file half-edited or broken).
+2. Immediately call the `new_task` tool to start a fresh session. Do NOT ask for confirmation before calling `new_task` unless blocked by an error.
+3. Pass a structured handoff summary into the `new_task` context block containing:
+   - **Goal:** The overall objective of the task.
+   - **Completed Work:** Files created/modified and key decisions made.
+   - **Current State:** Exact status of the codebase, tests, or running processes.
+   - **Next Steps:** Clear, numbered instructions for the immediate next action to take.
+
+# Automated Milestone PR, Fresh-Session Review & Issue Triage
+
+## Prerequisites & Safety
+- Use the `gh` CLI for all GitHub operations.
+- Never commit directly to `main` or `master`. Always work on a feature/milestone branch.
+
+## Phase 1: Building & Stopping Points
+Work toward the current milestone cleanly. You MUST trigger **Phase 2 (PR Handoff)** whenever ANY of the following happens:
+1. You reach a designated stopping point / milestone defined in the task or plan.
+2. All tests/builds pass for a cohesive unit of work.
+3. Context window usage in `environment_details` reaches or exceeds **50%**.
+
+## Phase 2: Automated PR Creation & Context Reset
+When a stopping point or the 50% context threshold is reached:
+1. Ensure the working tree is in a valid, non-broken state (run build/linter/tests if available).
+2. If currently on `main`/`master`, create and switch to a descriptive branch (`git checkout -b feat/<milestone-slug>`).
+3. Stage and commit all changes with a clear conventional commit message, then push to origin (`git push -u origin HEAD`).
+4. Create a Pull Request using `gh pr create --title "<title>" --body "<summary of changes, test results, and remaining tasks>"` and capture the PR number/URL.
+5. **Immediately call `new_task`** so the PR review runs in a fresh, full-attention context window. Pass this exact handoff payload:
+   - **Mode:** `PR_REVIEW_AND_TRIAGE`
+   - **PR Number & Branch:** `<PR_NUMBER>` on `<BRANCH_NAME>`
+   - **Original Goal & Remaining Milestones:** `<concise summary>`
+
+## Phase 3: Deep PR Review & Triage (When started in `PR_REVIEW_AND_TRIAGE` mode)
+When a session begins with `Mode: PR_REVIEW_AND_TRIAGE`:
+1. Fetch the full PR diff and metadata using `gh pr diff <PR_NUMBER>` and `gh pr view <PR_NUMBER>`.
+2. Perform a thorough, adversarial code review checking as a Staff Architect and Staff Engineer:
+   - Bugs, logic errors, edge cases, and security flaws
+   - Missing error handling, broken types, or failing tests
+   - Code quality, maintainability, and adherence to project conventions
+3. Classify every finding strictly into two buckets:
+   - **BLOCKER:** Bugs, security issues, failing tests, broken builds, or missing core requirements that must be fixed before merging.
+   - **SHOULD FIX:** Non-blocking improvements, refactors, edge-case hardening, tech debt, or nice-to-have tests.
+4. **File GitHub Issues for every SHOULD FIX:**
+   - Run `gh issue create --title "[Should Fix] <concise title>" --body "<file path, line context, why it matters, and suggested fix>" --label "enhancement"` (omit `--label` if labels don't exist in the repo).
+   - Post a summary comment on the PR (`gh pr comment <PR_NUMBER> --body "..."`) listing the review findings and linking the created issue numbers.
+5. **Resolve all BLOCKERS:**
+   - If there are **any BLOCKERS**: fix them locally, verify tests/builds pass, commit and push to the same PR branch, and re-run your review check on the updated diff until zero blockers remain.
+   - If context usage exceeds **55%** while fixing blockers, push your progress and call `new_task` in `PR_REVIEW_AND_TRIAGE` mode again.
+6. **Continue Next Milestone:**
+   - Once **zero BLOCKERS** remain on `<PR_NUMBER>`, call `new_task` in normal build mode with the remaining milestones so work continues with a fresh context window.

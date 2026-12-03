@@ -1,34 +1,25 @@
 import mongoose, { Document } from 'mongoose';
 
-export interface ITodo extends Document {
+interface ITodo extends Document {
   title: string;
-  description?: string;
   completed: boolean;
-  createdAt: Date;
-  updatedAt: Date;
 }
 
-const todoSchema = new mongoose.Schema<ITodo>(
-  {
-    title: {
-      type: String,
-      required: [true, 'Title is required'],
-      trim: true,
-      maxlength: [100, 'Title cannot exceed 100 characters']
-    },
-    description: {
-      type: String,
-      trim: true,
-      maxlength: [500, 'Description cannot exceed 500 characters']
-    },
-    completed: {
-      type: Boolean,
-      default: false
-    }
+const TodoSchema = new mongoose.Schema<ITodo>({
+  title: {
+    type: String,
+    required: [true, 'Todo title is required'],
+    trim: true,
+    minlength: [3, 'Title must be at least 3 characters'],
+    maxlength: [100, 'Title cannot exceed 100 characters']
   },
-  {
-    timestamps: true
+  completed: {
+    type: Boolean,
+    default: false
   }
-);
+}, {
+  timestamps: true,
+  versionKey: false
+});
 
-export const Todo = mongoose.model<ITodo>('Todo', todoSchema);
+export default mongoose.model<ITodo>('Todo', TodoSchema);
