@@ -1,65 +1,67 @@
 <script setup>
 import { ref } from 'vue'
 
-const model = defineModel({
-  type: String,
-  default: ''
+const emit = defineEmits(['add'])
+const inputRef = ref(null)
+
+// Focus on mount
+defineExpose({
+  focus: () => inputRef.value?.focus(),
 })
 
-// Emit event when input changes
-const emit = defineEmits(['update:modelValue'])
-
-const handleInput = (e) => {
-  const value = e.target.value
-  model.value = value
-  emit('update:modelValue', value)
-}
-
-// Handle Enter key press
-const handleSubmit = () => {
-  if (!model.value.trim()) return
-  // Emit the todo text to parent
-  emit('submit', model.value)
-  model.value = ''
+// Submit new todo with Enter key
+const handleSubmit = (event) => {
+  if (event.key === 'Enter' && inputRef.value?.value) {
+    emit('add', inputRef.value.value)
+    inputRef.value.value = ''
+  }
 }
 </script>
 
 <template>
   <div class="add-todo">
     <input
+      ref="inputRef"
+      v-model="newTodoText"
       type="text"
-      v-model="model"
-      @input="handleInput"
+      placeholder="Add a new todo..."
       @keyup.enter="handleSubmit"
-      placeholder="What needs to be done?"
       class="todo-input"
-      autocomplete="off"
+      autoComplete="off"
     />
   </div>
 </template>
 
+<script>
+export default {
+  data() {
+    return {
+      newTodoText: '',
+    }
+  },
+  emits: ['add'],
+}
+</script>
+
 <style scoped>
 .add-todo {
-  margin-top: 20px;
+  display: flex;
+  justify-content: center;
 }
 
 .todo-input {
   width: 100%;
   padding: 12px 16px;
+  border: none;
+  border-radius: 4px;
   font-size: 16px;
-  border: 2px solid #e5e4e7;
-  border-radius: 8px;
-  outline: none;
+  box-shadow: 0 0 0 2px #e5e7eb;
   transition: all 0.2s;
-  box-sizing: border-box;
 }
 
 .todo-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(170, 59, 255, 0.1);
-}
-
-.todo-input::placeholder {
-  color: #9ca3af;
+  outline: none;
+  border-color: #aa3bff;
+  box-shadow: 0 0 0 4px rgba(170, 59, 255, 0.2);
 }
 </style>
