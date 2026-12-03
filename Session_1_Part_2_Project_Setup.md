@@ -24,4 +24,10 @@
 
 ---
 
+## Workflow Notes
+- Create a new branch at the start of each session (e.g., `session-1-part-2-project-setup`)
+- Pull request when completed to merge changes back to main
+
+---
+
 ## Next Session: Session 2 (Backend API Development)

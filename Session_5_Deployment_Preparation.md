@@ -24,4 +24,10 @@
 
 ---
 
+## Workflow Notes
+- Create a new branch at the start of each session (e.g., `session-5-deployment-prep`)
+- Pull request when completed to merge changes back to main
+
+---
+
 ## Next Session: Session 6 (Deployment & Cloud Setup)

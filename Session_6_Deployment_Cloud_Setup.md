@@ -26,4 +26,10 @@
 
 ---
 
+## Workflow Notes
+- Create a new branch at the start of each session (e.g., `session-6-deployment-cloud`)
+- Pull request when completed to merge changes back to main
+
+---
+
 ## Post-Deployment: Maintenance & Iteration
